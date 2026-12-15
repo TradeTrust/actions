@@ -64,3 +64,19 @@ test("should redirect when key is part of action", async t => {
   const getLocation = ClientFunction(() => window.document.location.href);
   await t.expect(getLocation()).contains(`${action.payload.redirect}`);
 });
+
+test("should accept a redirect to the development website", async t => {
+  const { innerText } = Selector(".text");
+  const action = {
+    type: "DOCUMENT",
+    payload: {
+      uri: "https://gallery.dev.tradetrust.io/static/w3c/v2_0/invoice-default.json",
+      redirect: "https://dev.tradetrust.io/",
+      chainId: "101010"
+    }
+  };
+
+  await t.navigateTo(`http://localhost:4173/?q=${encodeURI(JSON.stringify(action))}`);
+
+  await t.expect(innerText).contains("Redirecting to https://dev.tradetrust.io/ in ");
+});

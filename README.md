@@ -1,3 +1,20 @@
+# TradeTrust actions
+
+The page behind every TradeTrust QR code. It reads the action from the URL and, after a short countdown, redirects to the platform named in it, if that platform is on the allowlist in [src/redirect.ts](src/redirect.ts).
+
+## Environments and release flow
+
+| Branch    | Environment | URL                               |
+| --------- | ----------- | --------------------------------- |
+| `master`  | Production  | https://actions.tradetrust.io     |
+| `develop` | Development | https://actions.dev.tradetrust.io |
+
+1. Branch from `develop` and open a pull request into `develop`.
+2. Merging deploys the development environment.
+3. To release, open a pull request from `develop` into `master`. Merging deploys production.
+
+Each environment is its own Netlify site. The build is identical on both: the allowlist accepts `tradetrust.io` and all its subdomains, so it covers `ref.tradetrust.io` and `dev.tradetrust.io` without any per-environment setting.
+
 # Svelte + TS + Vite
 
 This template should help get you started developing with Svelte and TypeScript in Vite.
